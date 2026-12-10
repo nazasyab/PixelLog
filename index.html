@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PixelLog: bilgisayar ve video oyunlarını listele, ara, puanla ve favorilerine ekle.">
+  <title>PixelLog | Oyun Günlüğün</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla-baglantisi" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-baslik">
+    <div class="kapsayici baslik-ic">
+      <a class="logo" href="index.html">Pixel<span>Log</span></a>
+      <nav class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="tanitim" aria-labelledby="tanitim-baslik">
+      <div class="kapsayici">
+        <div class="tanitim-kutu">
+          <h1 id="tanitim-baslik">Oynadığın oyunları kaydet, puanla, yorumla.</h1>
+          <p>PixelLog, bilgisayar ve video oyunlarını listelediğin, türe göre filtrelediğin ve puan verip kısa yorum bıraktığın küçük bir oyun günlüğüdür.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="oyunlar-bolumu" aria-labelledby="liste-baslik">
+      <div class="kapsayici">
+        <h2 id="liste-baslik">Oyunlar</h2>
+
+        <!-- Arama, tür filtresi ve sıralama alanı (JavaScript bu elemanları id ile bulur) -->
+        <div class="filtre-alani" role="search" aria-label="Oyun arama ve filtreleme">
+          <div class="alan">
+            <label for="arama-kutusu">Oyun ara</label>
+            <input type="search" id="arama-kutusu" placeholder="Örn: Zelda" autocomplete="off">
+          </div>
+          <div class="alan">
+            <label for="tur-secimi">Tür</label>
+            <select id="tur-secimi">
+              <option value="hepsi">Tüm türler</option>
+            </select>
+          </div>
+          <div class="alan">
+            <label for="siralama-secimi">Sıralama</label>
+            <select id="siralama-secimi">
+              <option value="puan">Puana göre (çoktan aza)</option>
+              <option value="ad">Ada göre (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="sonuc-satiri">
+          <span id="sonuc-bilgisi" aria-live="polite"></span>
+          <span id="favori-sayisi"></span>
+        </p>
+
+        <!-- Oyun kartları buraya JavaScript ile eklenir -->
+        <div id="oyun-listesi" class="oyun-grid"></div>
+        <noscript><p class="hata">Oyun listesini görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <p>© 2026 PixelLog, Web Programlama dönem sonu projesi</p>
+    </div>
+  </footer>
+
+  <!-- Önce veri (data.js), sonra bu sayfanın kodu (main.js) -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/baloncuk.js"></script>
+</body>
+</html>

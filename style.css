@@ -1,0 +1,763 @@
+/* =====================================================
+   PixelLog - style.css (tek harici stil dosyası)
+   Tasarım dili: soft, açık renkli "Frutiger Aero"
+   (gök mavisi zemin, buzlu cam paneller, parlak butonlar, kabarcıklar)
+   Bölümler:
+   1. Renkler ve değişkenler
+   2. Temel ayarlar ve gökyüzü arka planı
+   3. Cam panel ortak görünümü
+   4. Üst başlık ve menü
+   5. Ana sayfa (tanıtım, filtre, oyun kartları)
+   6. Oyun detay sayfası
+   7. Formlar, hata ve başarı mesajları
+   8. Hakkında sayfası
+   9. Alt bilgi
+   10. Mobil uyum (media query)
+   ===================================================== */
+
+/* ---------- 1. Renkler ve değişkenler ----------
+   Renkleri tek yerde tanımlıyoruz; böylece tüm sayfalarda aynı palet kullanılır. */
+:root {
+  --yazi: #0b3b57;             /* ana yazı: koyu deniz mavisi (açık zeminde yüksek kontrast) */
+  --soluk-yazi: #35617a;       /* ikinci derece yazılar */
+  --baglanti: #05487a;         /* bağlantılar ve yıldızlar */
+  --vurgu-ustu-yazi: #06304a;  /* parlak aqua butonların üstündeki yazı */
+  --hata: #b3261e;
+  --odak: #05487a;             /* klavye odak çizgisi */
+
+  /* Buzlu cam yüzey: yarı saydam beyaz */
+  --cam: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+  --cam-kenar: rgba(255, 255, 255, 0.95);
+  --golge: 0 10px 28px rgba(20, 100, 160, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  /* Parlak (glossy) butonlar: ortada sert geçiş "cam yansıması" etkisi verir */
+  --parlak-aqua: linear-gradient(180deg, #e2f9ff 0%, #9be6fb 48%, #52c6ef 52%, #86e0f7 100%);
+  --parlak-yesil: linear-gradient(180deg, #dcffe9 0%, #9cf0c0 48%, #46d38b 52%, #8ee9b6 100%);
+
+  --kapsayici-genislik: 1100px;
+  color-scheme: light;         /* select gibi tarayıcı öğeleri açık tema olsun */
+}
+
+/* ---------- 2. Temel ayarlar ve gökyüzü arka planı ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding genişliğe dahil olsun, taşma olmasın */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;            /* alt bilgi kısa sayfalarda da en altta kalsın */
+  flex-direction: column;
+  font-family: "Segoe UI", "Frutiger", "Helvetica Neue", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--yazi);
+  background: #bfe6f8;      /* arka plan yüklenemezse yedek renk */
+}
+
+/* Gökyüzü + güneş parıltısı + kabarcıklar: ekrana sabitlenmiş, içeriğin arkasında duran bir katman.
+   Kabarcık = kenarı parlak, içi şeffaf daire; küçük bir beyaz yansıma ile tamamlanır. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    /* büyük kabarcıklar (kenar + yansıma) */
+    radial-gradient(circle 14px at calc(80% - 26px) calc(58% - 30px), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)),
+    radial-gradient(circle 90px at 80% 58%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0.6) 94%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 11px at calc(8% - 20px) calc(22% - 22px), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)),
+    radial-gradient(circle 70px at 8% 22%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0.6) 94%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 9px at calc(15% - 16px) calc(72% - 18px), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)),
+    radial-gradient(circle 54px at 15% 72%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0.55) 94%, rgba(255, 255, 255, 0) 100%),
+    /* küçük kabarcıklar */
+    radial-gradient(circle 46px at 92% 14%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.12) 70%, rgba(255, 255, 255, 0.5) 94%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 28px at 62% 30%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.12) 70%, rgba(255, 255, 255, 0.5) 94%, rgba(255, 255, 255, 0) 100%),
+    /* sağ üstten güneş parıltısı */
+    radial-gradient(ellipse 60% 45% at 85% 0%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)),
+    /* gökyüzü: üstte mavi, altta açık yeşilimsi */
+    linear-gradient(180deg, #6fc3ee 0%, #a9e2f7 38%, #d9f4f6 70%, #e6f9e8 100%);
+}
+
+main {
+  flex: 1;                  /* boş alanı main doldurur, footer aşağı iner */
+  padding-bottom: 1.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--baglanti);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85); /* hafif beyaz parıltı: Aero hissi */
+}
+
+/* hidden özelliği olan elemanlar, başka display kuralı olsa bile gizli kalsın */
+[hidden] {
+  display: none !important;
+}
+
+/* Klavye ile gezerken odaklanılan eleman net görünsün */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--odak);
+  outline-offset: 2px;
+}
+
+/* Klavye kullanıcıları için "içeriğe geç" bağlantısı (sadece odaklanınca görünür) */
+.atla-baglantisi {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--parlak-aqua);
+  color: var(--vurgu-ustu-yazi);
+  font-weight: 700;
+  border-radius: 0 0 14px 0;
+}
+
+.atla-baglantisi:focus {
+  left: 0;
+}
+
+/* Sayfa içeriğini ortalayan ortak kapsayıcı */
+.kapsayici {
+  width: 100%;
+  max-width: var(--kapsayici-genislik);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ---------- 3. Cam panel ortak görünümü ----------
+   Başlık, tanıtım, filtre, kartlar, kutular, yorumlar ve alt bilgi aynı "buzlu cam" görünümünü paylaşır.
+   Böylece tek yerden değiştirip tüm sayfaları aynı anda güncelleyebiliriz. */
+.site-baslik,
+.tanitim-kutu,
+.filtre-alani,
+.oyun-karti,
+.detay,
+.kutu,
+.yorum,
+.site-alt {
+  background: var(--cam);
+  border: 1px solid var(--cam-kenar);
+  box-shadow: var(--golge);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* ---------- 4. Üst başlık ve menü ---------- */
+.site-baslik {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  width: min(calc(100% - 2rem), var(--kapsayici-genislik));
+  margin: 0.75rem auto 0; /* havada duran, yuvarlak bir menü çubuğu */
+  border-radius: 999px;
+}
+
+.baslik-ic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1.25rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--yazi);
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.logo span {
+  color: #0a7fc4;
+}
+
+.ana-menu ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ana-menu a {
+  display: block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #0e4a6b;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ana-menu a:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Aktif sayfanın menü bağlantısı parlak aqua düğme gibi vurgulanır */
+.ana-menu a.aktif {
+  background: var(--parlak-aqua);
+  border-color: #2f9fcf;
+  color: var(--vurgu-ustu-yazi);
+  box-shadow: 0 3px 8px rgba(20, 120, 180, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- 5. Ana sayfa ---------- */
+.tanitim {
+  padding: 2rem 0 1rem;
+}
+
+.tanitim-kutu {
+  position: relative;
+  overflow: hidden;
+  padding: 2.75rem 2.25rem;
+  border-radius: 32px;
+}
+
+/* Kutunun üst yarısındaki parlak cam yansıması */
+.tanitim-kutu::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+/* Sağ üst köşedeki büyük aqua küre */
+.tanitim-kutu::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.55) 12%, rgba(120, 220, 255, 0.55) 45%, rgba(30, 160, 225, 0.45) 80%, rgba(255, 255, 255, 0.7) 100%);
+  pointer-events: none;
+}
+
+/* Yazılar yansıma ve kürenin üstünde kalsın */
+.tanitim-kutu > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tanitim-kutu h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  max-width: 20ch;
+}
+
+.tanitim-kutu p {
+  margin: 0;
+  max-width: 55ch;
+  color: var(--soluk-yazi);
+  font-size: 1.1rem;
+}
+
+.oyunlar-bolumu {
+  padding-top: 1.5rem;
+}
+
+.oyunlar-bolumu h2 {
+  margin: 0 0 1rem;
+}
+
+/* Arama, tür filtresi ve sıralama: cam bir panel içinde, Grid ile yan yana */
+.filtre-alani {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 24px;
+}
+
+.alan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0; /* grid içinde taşmayı engeller */
+}
+
+.alan label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--soluk-yazi);
+}
+
+.sonuc-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0 0.5rem;
+  color: var(--yazi); /* gökyüzü üzerinde okunması için koyu */
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Oyun kartları: CSS Grid, ekran genişliğine göre sütun sayısı otomatik değişir */
+.oyun-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+.oyun-karti {
+  position: relative; /* favori butonunu kartın köşesine yerleştirmek için */
+  overflow: hidden;
+  border-radius: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.oyun-karti:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(20, 100, 160, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.kart-baglanti {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.kart-baglanti:focus-visible {
+  outline-offset: -4px; /* kart overflow:hidden olduğu için çizgiyi içeri alıyoruz */
+}
+
+.kart-baglanti img {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(20, 100, 160, 0.3);
+}
+
+.kart-bilgi {
+  padding: 0.7rem 0.4rem 0.4rem;
+}
+
+.kart-baslik {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.kart-alt {
+  margin: 0;
+  color: var(--soluk-yazi);
+  font-size: 0.875rem;
+}
+
+.kart-puan {
+  margin: 0.4rem 0 0;
+  color: var(--baglanti);
+  font-weight: 700;
+}
+
+.favori-butonu {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.75rem;  /* dokunmatik ekranda rahat basılsın (en az 44px) */
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--yazi);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(20, 100, 160, 0.35);
+  cursor: pointer;
+}
+
+/* Favoriye eklenince parlak yeşil düğmeye dönüşür */
+.favori-butonu.aktif {
+  color: #053b21;
+  background: var(--parlak-yesil);
+  border-color: #2fae72;
+}
+
+/* ---------- 6. Oyun detay sayfası ---------- */
+.geri-baglanti {
+  margin: 1.5rem 0 1rem;
+  font-weight: 600;
+}
+
+.detay {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: 32px;
+}
+
+/* Oyun bulunamadığında kapak olmaz, bilgi tek sütunda gösterilir */
+.detay.detay-tek-sutun {
+  grid-template-columns: 1fr;
+}
+
+.detay-kapak {
+  width: 100%;
+  border: 4px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(20, 100, 160, 0.3);
+}
+
+.detay-bilgi h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.meta-listesi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.meta-listesi li {
+  padding: 0.25rem 0.9rem;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #ffffff;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 4px rgba(20, 100, 160, 0.15);
+}
+
+.puan-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.puan-rozeti {
+  padding: 0.2rem 1rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--vurgu-ustu-yazi);
+  background: var(--parlak-aqua);
+  border: 1px solid #2f9fcf;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(20, 120, 180, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.kullanici-ortalama {
+  margin: 0 0 1rem;
+  color: var(--soluk-yazi);
+}
+
+.aciklama {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.yorum-listesi {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yorum {
+  padding: 1rem 1.25rem;
+  border-radius: 22px;
+}
+
+.yorum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--soluk-yazi);
+  font-size: 0.9rem;
+}
+
+.yorum-puan {
+  color: var(--baglanti);
+  letter-spacing: 2px;
+}
+
+.yorum-metin {
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere; /* çok uzun kelimeler taşmasın */
+  white-space: pre-line;   /* yorumdaki satır başları korunsun */
+}
+
+/* ---------- 7. Formlar, hata ve başarı mesajları ---------- */
+.kutu {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 28px;
+}
+
+.kutu h2 {
+  margin-top: 0;
+}
+
+.sayfa-ust {
+  padding: 2rem 0 1rem;
+}
+
+.sayfa-ust h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.sayfa-ust p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--yazi); /* gökyüzü üzerinde okunması için koyu */
+}
+
+.form-kutusu {
+  max-width: 640px;
+}
+
+form .alan {
+  margin-bottom: 1rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit; /* 16px: telefonlarda otomatik yakınlaşmayı önler */
+  color: var(--yazi);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #8fcbe6;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 5px rgba(20, 100, 160, 0.15); /* içe doğru hafif gölge: çukur cam alan */
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #4f7a90;
+  opacity: 1;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* JavaScript hata bulunca alana aria-invalid ekler; kırmızı çerçeve çıkar */
+[aria-invalid="true"] {
+  border-color: var(--hata);
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.18);
+}
+
+.ipucu {
+  margin: 0;
+  color: var(--soluk-yazi);
+  font-size: 0.875rem;
+}
+
+.hata {
+  margin: 0;
+  color: var(--hata);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Başarı mesajı: açık yeşil cam kutu */
+.basari {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  color: #0b4a2a;
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(225, 255, 238, 0.95), rgba(196, 246, 218, 0.9));
+  border: 1px solid #6ccf9c;
+  border-radius: 16px;
+}
+
+/* İçi boş mesaj kutuları görünmesin */
+.hata:empty,
+.basari:empty {
+  display: none;
+}
+
+/* Ana buton: parlak aqua, yuvarlak (Aero düğmesi) */
+.buton {
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--vurgu-ustu-yazi);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: var(--parlak-aqua);
+  border: 1px solid #2f9fcf;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(20, 120, 180, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.buton:hover {
+  filter: brightness(1.06) saturate(1.1);
+}
+
+.buton:active {
+  transform: translateY(1px);
+}
+
+/* ---------- 8. Hakkında sayfası ---------- */
+.kutu-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.kutu-izgara .kutu {
+  margin-bottom: 0;
+}
+
+.kutu ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* ---------- 9. Alt bilgi ---------- */
+.site-alt {
+  width: min(calc(100% - 2rem), var(--kapsayici-genislik));
+  margin: 1rem auto;
+  padding: 1.25rem 0;
+  border-radius: 28px;
+  text-align: center;
+  color: var(--soluk-yazi);
+  font-size: 0.9rem;
+}
+
+.site-alt p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- 10. Mobil uyum ---------- */
+@media (max-width: 768px) {
+  /* Başlık iki satıra bölünür: üstte logo, altta menü */
+  .site-baslik {
+    position: static;
+    border-radius: 26px;
+  }
+
+  .baslik-ic {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .logo {
+    text-align: center;
+  }
+
+  .ana-menu li {
+    flex: 1;
+  }
+
+  .ana-menu a {
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+  }
+
+  .tanitim {
+    padding: 1.25rem 0 0.5rem;
+  }
+
+  .tanitim-kutu {
+    padding: 1.75rem 1.25rem;
+    border-radius: 26px;
+  }
+
+  .tanitim-kutu::after {
+    width: 150px;
+    height: 150px;
+    top: -50px;
+    right: -50px;
+  }
+
+  /* Filtre alanları alt alta dizilir */
+  .filtre-alani {
+    grid-template-columns: 1fr;
+    border-radius: 22px;
+  }
+
+  /* Telefonda kartlar daha küçük: 375px genişlikte 2 sütun sığar */
+  .oyun-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .oyun-karti,
+  .kart-baglanti {
+    border-radius: 20px;
+  }
+
+  .favori-butonu {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  /* Detay sayfasında kapak üstte, bilgiler altta */
+  .detay {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1rem;
+    border-radius: 26px;
+  }
+
+  .detay-kapak {
+    max-width: 240px;
+  }
+
+  .kutu {
+    border-radius: 24px;
+  }
+}
+
+/* Hareketi azaltmayı tercih eden kullanıcılar için geçişleri kapat */
+@media (prefers-reduced-motion: reduce) {
+  .oyun-karti {
+    transition: none;
+  }
+}
+
+/* ---------- Fare takip eden baloncuklar (js/baloncuk.js) ----------
+   Canvas tüm ekranı kaplar ama pointer-events: none olduğu için tıklamaları engellemez. */
+.baloncuk-tuvali {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}

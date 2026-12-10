@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PixelLog oyun detayı: oyunun bilgileri, puan ve yorumlar.">
+  <title>Oyun Detayı | PixelLog</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla-baglantisi" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-baslik">
+    <div class="kapsayici baslik-ic">
+      <a class="logo" href="index.html">Pixel<span>Log</span></a>
+      <nav class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <!-- Detay sayfası oyun listesinin bir parçası olduğu için "Ana Sayfa" vurgulanır -->
+          <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <div class="kapsayici">
+      <p class="geri-baglanti"><a href="index.html">← Tüm oyunlara dön</a></p>
+
+      <!-- Oyunun bilgileri URL'deki id'ye göre JavaScript ile buraya yazılır -->
+      <section id="oyun-detay" class="detay" aria-label="Oyun detayı"></section>
+      <noscript><p class="hata">Bu sayfayı görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+      <section id="yorum-formu-bolumu" class="kutu form-kutusu" aria-labelledby="form-baslik">
+        <h2 id="form-baslik">Puan ver ve yorum yaz</h2>
+        <form id="yorum-formu" novalidate>
+          <div class="alan">
+            <label for="puan-secimi">Puanın (1-5)</label>
+            <select id="puan-secimi" aria-describedby="puan-hata">
+              <option value="">Puan seç</option>
+              <option value="5">5 - Muhteşem</option>
+              <option value="4">4 - Çok iyi</option>
+              <option value="3">3 - İyi</option>
+              <option value="2">2 - Zayıf</option>
+              <option value="1">1 - Kötü</option>
+            </select>
+            <p class="hata" id="puan-hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="yorum-alani">Yorumun</label>
+            <textarea id="yorum-alani" rows="4" maxlength="500" placeholder="Oyun hakkında ne düşünüyorsun?" aria-describedby="yorum-ipucu yorum-hata"></textarea>
+            <p class="ipucu" id="yorum-ipucu">En az 10 karakter yazmalısın.</p>
+            <p class="hata" id="yorum-hata"></p>
+          </div>
+
+          <button type="submit" class="buton">Yorumu Gönder</button>
+          <p class="basari" id="form-durumu" role="status"></p>
+        </form>
+      </section>
+
+      <section id="yorumlar-bolumu" aria-labelledby="yorumlar-baslik">
+        <h2 id="yorumlar-baslik">Yorumlar</h2>
+        <p class="ipucu" id="yorum-yok">Henüz yorum yok. İlk yorumu sen yaz!</p>
+        <ul id="yorum-listesi" class="yorum-listesi"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <p>© 2026 PixelLog, Web Programlama dönem sonu projesi</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/oyun.js"></script>
+  <script src="js/baloncuk.js"></script>
+</body>
+</html>
