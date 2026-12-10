@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-labelledby="baslik">
+  <title id="baslik">Celeste kapak görseli</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9fd0"/>
+      <stop offset="1" stop-color="#4a63d8"/>
+    </linearGradient>
+    <linearGradient id="parlak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bant" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06304a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#06304a" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="kabarcik" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.3"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="420" fill="url(#zemin)"/>
+  <path d="M0 0H300V180Q150 250 0 180Z" fill="url(#parlak)"/>
+  <circle cx="76" cy="204" r="20" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="69.0" cy="196.0" rx="5.6" ry="3.2" transform="rotate(-30 69.0 196.0)" fill="#ffffff" fill-opacity="0.75"/>
+  <circle cx="93" cy="81" r="38" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="79.7" cy="65.8" rx="10.6" ry="6.1" transform="rotate(-30 79.7 65.8)" fill="#ffffff" fill-opacity="0.75"/>
+  <circle cx="256" cy="164" r="20" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="249.0" cy="156.0" rx="5.6" ry="3.2" transform="rotate(-30 249.0 156.0)" fill="#ffffff" fill-opacity="0.75"/>
+  <circle cx="254" cy="112" r="14" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="249.1" cy="106.4" rx="3.9" ry="2.2" transform="rotate(-30 249.1 106.4)" fill="#ffffff" fill-opacity="0.75"/>
+  <circle cx="131" cy="141" r="28" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="121.2" cy="129.8" rx="7.8" ry="4.5" transform="rotate(-30 121.2 129.8)" fill="#ffffff" fill-opacity="0.75"/>
+  <circle cx="172" cy="73" r="28" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="162.2" cy="61.8" rx="7.8" ry="4.5" transform="rotate(-30 162.2 61.8)" fill="#ffffff" fill-opacity="0.75"/>
+  <circle cx="73" cy="93" r="28" fill="url(#kabarcik)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="63.2" cy="81.8" rx="7.8" ry="4.5" transform="rotate(-30 63.2 81.8)" fill="#ffffff" fill-opacity="0.75"/>
+  <rect x="0" y="262" width="300" height="158" fill="url(#bant)"/>
+  <rect x="0" y="262" width="300" height="2" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="14" y="14" width="91" height="28" rx="14" fill="#06304a" fill-opacity="0.5"/>
+  <text x="26" y="33" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ffffff">Platform</text>
+  <rect x="120" y="396" width="60" height="5" rx="2.5" fill="#aef0ff"/>
+  <text x="150" y="353.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#ffffff">Celeste</text>
+</svg>
